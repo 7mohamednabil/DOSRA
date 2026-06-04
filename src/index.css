@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #3E2723;
+  --color-secondary: #C5A059;
+  --color-accent: #D4AF37;
+  --color-neutral-100: #FAF9F6;
+  --color-neutral-200: #Fdfbf7;
+  --color-neutral-300: #EFEBE0;
+  --color-neutral-400: #D6CABA;
+  --color-neutral-500: #A89F91;
+  --color-neutral-600: #7A7265;
+  --color-neutral-700: #4E342E;
+  --color-neutral-800: #2A1F1A;
+  --color-neutral-900: #1C1816;
+  
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --shadow-glass: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --shadow-glass-strong: 0 12px 40px 0 rgba(62, 39, 35, 0.12);
+}
+
+@layer base {
+  body {
+    @apply bg-white dark:bg-[#1C1816] text-[#3E2723] dark:text-[#FAF9F6] font-sans antialiased overflow-hidden select-none touch-pan-x touch-pan-y;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .glass {
+    @apply bg-white/70 dark:bg-[#2A1F1A]/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
+  
+  .glass-card {
+    @apply bg-white/60 dark:bg-[#1C1816]/70 backdrop-blur-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-[2rem];
+  }
+  
+  .glass-panel {
+    @apply bg-white/80 dark:bg-[#2A1F1A]/90 backdrop-blur-3xl;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
